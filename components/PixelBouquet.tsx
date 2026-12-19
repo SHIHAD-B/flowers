@@ -269,12 +269,12 @@ export default function PixelBouquet() {
       }
       ctx.restore();
 
-      // Fine mosaic cell sizing
-      const cellSize = Math.max(2, Math.min((cssW * 0.92) / GRID_W, (cssH * 0.88) / GRID_H));
+      // Fine mosaic cell sizing (leave comfortable bottom space for mobile browser bars + inscription)
+      const cellSize = Math.max(2, Math.min((cssW * 0.90) / GRID_W, (cssH * 0.78) / GRID_H));
       const drawW = Math.floor(GRID_W * cellSize);
       const drawH = Math.floor(GRID_H * cellSize);
       const offsetX = Math.floor((cssW - drawW) * 0.5);
-      const offsetY = Math.floor((cssH - drawH) * 0.38);
+      const offsetY = Math.floor((cssH - drawH) * 0.28);
       const petalPx = Math.max(2, Math.round(cellSize * 0.85));
 
       // 3. Background twinkling sparkles
@@ -422,8 +422,11 @@ export default function PixelBouquet() {
         className="h-full w-full cursor-grab active:cursor-grabbing touch-none"
       />
 
-      {/* Pixelated inscription below the bouquet (animates once) */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-7 flex flex-col items-center gap-1.5 px-4 text-center">
+      {/* Pixelated inscription below the bouquet (animates once, clear of mobile bottom bars) */}
+      <div
+        className="pointer-events-none absolute inset-x-0 flex flex-col items-center gap-1.5 px-4 text-center"
+        style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom, 0px))" }}
+      >
         <p className="animate-inscription-title font-[family-name:var(--font-pixel)] text-lg tracking-[0.12em] text-[#f6e4d2] drop-shadow-[0_2px_12px_rgba(228,123,132,0.38)] sm:text-2xl">
           For you, Hiya
         </p>
