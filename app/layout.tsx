@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 
@@ -21,6 +21,13 @@ const pixelFont = Silkscreen({
 export const metadata: Metadata = {
   title: "For you, Hiya",
   description: "A pixel tulip bouquet, with love.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#070402",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
